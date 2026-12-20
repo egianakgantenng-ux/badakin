@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BADAK STORE — Dark Galaxy v27.1</title>
+
+<link rel="icon" type="image/png" href="https://cdn.phototourl.com/anon/2026-12-20-f90eafb0-e5c2-42d3-92a2-bcc8ffdcafba.png">
+<link rel="shortcut icon" type="image/png" href="https://cdn.phototourl.com/anon/2026-12-20-f90eafb0-e5c2-42d3-92a2-bcc8ffdcafba.png">
+<link rel="apple-touch-icon" href="https://cdn.phototourl.com/anon/2026-12-20-f90eafb0-e5c2-42d3-92a2-bcc8ffdcafba.png">
+<link rel="mask-icon" href="https://cdn.phototourl.com/anon/2026-12-20-f90eafb0-e5c2-42d3-92a2-bcc8ffdcafba.png" color="#2563eb">
+<meta name="msapplication-TileImage" content="https://cdn.phototourl.com/anon/2026-12-20-f90eafb0-e5c2-42d3-92a2-bcc8ffdcafba.png">
+<meta name="msapplication-TileColor" content="#050811">
+<meta name="theme-color" content="#050811">
+
+<style>
+:root{
+  --bg:#050811; --bg-card:#0a1020; --bg-inner:#070b16;
+  --blue:#2563eb; --blue-bright:#60a5fa; --blue-glow:rgba(37,99,235,.45);
+  --border:rgba(96,165,250,.25); --border-soft:rgba(96,165,250,.12);
+  --text:#f8fafc; --text-dim:#94a3b8; --text-muted:#475569;
+  --green:#10b981; --amber:#f59e0b; --purple:#a78bfa; --danger:#f87171;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{height:auto;min-height:100%;}
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--bg);
+  background-image:radial-gradient(ellipse 90% 50% at 50% 0%,rgba(37,99,235,.22),transparent 70%),
+                   radial-gradient(ellipse 70% 40% at 50% 100%,rgba(14,165,233,.12),transparent 70%);
+  color:var(--text);min-height:100vh;display:flex;justify-content:center;
+  overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  -webkit-font-smoothing:antialiased;
+}
+.app{width:100%;max-width:430px;min-height:100vh;padding:14px 14px 160px;position:relative;overflow:visible;}
+.mono,.auth-title,.auth-sub,.brand-pill span,.home-brand,.stat-num,.stat-label,
+.sec-title,.quick-card h4,.upgrade-info h4,.card-head,.prefix,.badak-name,
+.profile-name,.role-pill,.info-left,.info-val,.modal-title,.modal-sub,
+.success-title,.history-date,.btn-main,.nav-btn,.upgrade-badge,
+.upgrade-price,.lock-badge,.custom-select-trigger,.cs-option,
+.confirm-title,.confirm-desc,.qris-header,.qris-price,.qris-timer,
+.btn-cancel,.btn-confirm,.qris-cancel,.qris-confirm{
+  font-family:'Courier New', Courier, monospace; font-weight:700; letter-spacing:.4px;
+}
+#authScreen{display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:20px 4px;}
+.auth-logo{width:78px;height:78px;margin:0 auto 14px;border-radius:22px;background:#0a1020;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px var(--blue-glow);overflow:hidden;}
+.auth-logo svg{width:42px;height:42px;fill:#fff;}
+.auth-title{text-align:center;font-size:1.35rem;color:#fff;margin-bottom:4px;}
+.auth-title span{color:var(--blue-bright);}
+.auth-sub{text-align:center;font-size:.68rem;color:var(--text-dim);margin-bottom:20px;}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px;}
+.auth-tab{flex:1;padding:10px;text-align:center;font-size:.72rem;border:1px solid var(--border-soft);border-radius:12px;background:var(--bg-card);color:var(--text-dim);cursor:pointer;font-family:'Courier New',monospace;}
+.auth-tab.active{color:#fff;border-color:var(--blue);background:rgba(37,99,235,.18);}
+.auth-form{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:18px;}
+.auth-field{margin-bottom:12px;}
+.auth-field label{font-family:'Courier New',monospace;font-size:.65rem;color:var(--blue-bright);display:block;margin-bottom:6px;font-weight:700;}
+.auth-field input{width:100%;padding:12px 14px;border-radius:10px;background:#050811;border:1px solid var(--border-soft);color:#fff;font-size:.9rem;outline:none;}
+.btn-main{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;font-size:.78rem;cursor:pointer;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px rgba(37,99,235,.4);}
+.btn-main:active{transform:scale(.98);}
+.auth-msg{font-family:'Courier New',monospace;color:var(--danger);font-size:.7rem;text-align:center;margin-top:10px;font-weight:700;min-height:16px;}
+.custom-select{position:relative;width:100%;}
+.custom-select-trigger{width:100%;padding:12px 14px;border-radius:10px;background:#050811;border:1px solid var(--border-soft);color:#fff;font-size:.78rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.cs-arrow{width:16px;height:16px;stroke:var(--blue-bright);fill:none;stroke-width:2;}
+.custom-select-menu{position:absolute;top:calc(100% + 6px);left:0;width:100%;background:#0a1020;border:1px solid var(--blue);border-radius:12px;padding:6px;z-index:50;display:none;}
+.custom-select.open .custom-select-menu{display:block;}
+.cs-option{padding:11px 12px;border-radius:8px;font-size:.72rem;color:var(--text-dim);cursor:pointer;}
+.cs-option.selected{background:rgba(37,99,235,.25);color:#fff;border:1px solid var(--blue);}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;}
+.icon-btn{width:42px;height:42px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-dim);}
+.icon-btn.spin svg{animation:rotateRefresh .6s linear;}
+@keyframes rotateRefresh{to{transform:rotate(360deg);}}
+.brand-pill{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--bg-card);border:1px solid var(--border);}
+.brand-pill svg{width:18px;height:18px;fill:var(--blue-bright);}
+.brand-pill span{font-size:.75rem;color:#fff;}
+.page{display:none;animation:pageIn .3s ease;padding-bottom:20px;}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.home-card{background:linear-gradient(180deg,#0c1324,#070b16);border:1px solid var(--border);border-radius:20px;padding:22px 16px;text-align:center;margin-bottom:12px;}
+.home-logo{width:84px;height:84px;margin:0 auto 12px;border-radius:22px;background:#070b16;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 25px var(--blue-glow);}
+.home-logo svg{width:46px;height:46px;fill:#fff;}
+.home-brand{font-size:1.05rem;color:#fff;}
+.home-brand span{color:var(--blue-bright);}
+.home-username{font-family:'Courier New',monospace;font-size:.75rem;color:var(--text-dim);margin-bottom:14px;}
+.home-divider{height:1px;background:var(--border-soft);margin:0 auto 14px;width:85%;}
+.home-stats{display:flex;justify-content:space-around;}
+.stat-item{text-align:center;}
+.stat-num{font-size:1.35rem;color:var(--blue-bright);}
+.stat-label{font-size:.62rem;color:var(--text-dim);}
+.hero-banner{position:relative;height:170px;border-radius:18px;border:1px solid var(--border);overflow:hidden;margin-bottom:16px;background:#02040a;}
+.hero-banner img{width:100%;height:100%;object-fit:cover;opacity:.92;filter:contrast(1.25) brightness(.78);}
+.hero-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(2,5,12,.98));}
+.hero-caption{position:absolute;bottom:10px;left:14px;font-family:'Courier New',monospace;font-size:.65rem;color:var(--blue-bright);z-index:2;}
+.sec-title{font-size:.75rem;color:var(--text-dim);text-transform:uppercase;margin:16px 0 10px;display:flex;align-items:center;gap:8px;}
+.sec-title::before{content:'';width:3px;height:14px;background:var(--blue);border-radius:2px;}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.quick-card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:10px;}
+.qc-icon{width:40px;height:40px;border-radius:12px;background:rgba(37,99,235,.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--blue-bright);}
+.qc-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;}
+.quick-card h4{font-size:.78rem;color:#fff;}
+.quick-card p{font-family:'Segoe UI',sans-serif;font-size:.68rem;color:var(--text-muted);}
+.upgrade-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.upgrade-card{display:flex;align-items:center;justify-content:space-between;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:14px;padding:12px 14px;}
+.upgrade-card.locked{opacity:.55;}
+.upgrade-left{display:flex;align-items:center;gap:12px;}
+.upgrade-badge{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.7rem;border:1px solid var(--border);background:rgba(37,99,235,.12);color:var(--blue-bright);}
+.upgrade-info h4{font-size:.74rem;color:#fff;}
+.upgrade-info p{font-family:'Segoe UI',sans-serif;font-size:.66rem;color:var(--text-dim);}
+.upgrade-price{font-size:.78rem;color:var(--blue-bright);}
+.btn-buy{padding:6px 10px;border-radius:8px;border:1px solid var(--blue);background:rgba(37,99,235,.15);color:#fff;font-family:'Courier New',monospace;font-size:.6rem;cursor:pointer;}
+.btn-buy.disabled{border-color:var(--text-muted);color:var(--text-muted);cursor:not-allowed;background:rgba(71,85,105,.12);}
+.card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:16px;padding:15px;margin-bottom:14px;}
+.card-head{font-size:.7rem;color:var(--text-dim);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.card-head::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);}
+.input-group{display:flex;align-items:center;background:#050811;border:1px solid var(--border-soft);border-radius:12px;padding:4px 12px;}
+.prefix{color:var(--blue-bright);font-size:.85rem;padding-right:10px;border-right:1px solid var(--border-soft);margin-right:10px;}
+.input-group input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:'Courier New',monospace;padding:10px 0;font-size:.85rem;font-weight:700;}
+.badak-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.badak-item{background:#070b16;border:1px solid var(--border-soft);border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;}
+.badak-item.selected{border-color:var(--blue);background:rgba(37,99,235,.12);}
+.badak-item.locked{opacity:.45;cursor:not-allowed;}
+.badak-icon{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--blue-bright);}
+.badak-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;}
+.badak-name{font-size:.68rem;color:#fff;display:flex;align-items:center;gap:5px;}
+.badak-desc{font-family:'Segoe UI',sans-serif;font-size:.64rem;color:var(--text-muted);}
+.lock-badge{margin-left:auto;color:var(--text-muted);display:flex;align-items:center;}
+.lock-badge svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;}
+.profile-card{background:linear-gradient(180deg,#0c1324,#070b16);border:1px solid var(--border);border-radius:20px;padding:22px 16px;text-align:center;margin-bottom:14px;}
+.profile-logo{width:78px;height:78px;margin:0 auto 12px;border-radius:50%;background:#070b16;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 22px var(--blue-glow);}
+.profile-logo svg{width:40px;height:40px;fill:#fff;}
+.profile-name{font-size:1.05rem;color:#fff;}
+.role-pill{display:inline-block;margin-top:6px;padding:4px 18px;border-radius:99px;font-size:.62rem;background:rgba(37,99,235,.2);border:1px solid var(--blue);color:var(--blue-bright);}
+.info-row{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;background:#070b16;border:1px solid var(--border-soft);border-radius:11px;margin-bottom:8px;}
+.info-left{display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:.62rem;}
+.info-val{font-size:.7rem;color:#fff;}
+.info-val.blue{color:var(--blue-bright);}
+.admin-user{background:#070b16;border:1px solid var(--border-soft);border-radius:12px;padding:12px;margin-bottom:10px;}
+.admin-row{display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:5px;font-family:'Courier New',monospace;gap:10px;}
+.admin-row b{font-size:.58rem;color:var(--blue-bright);text-transform:uppercase;flex-shrink:0;}
+.admin-row span{text-align:right;word-break:break-all;}
+.admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;}
+.btn-mini{padding:7px 4px;border-radius:8px;border:1px solid var(--border);background:rgba(37,99,235,.12);color:#fff;font-family:'Courier New',monospace;font-size:.56rem;font-weight:700;cursor:pointer;text-align:center;}
+.btn-mini.green{border-color:var(--green);color:var(--green);}
+.btn-mini.amber{border-color:var(--amber);color:var(--amber);}
+.btn-mini.danger{border-color:var(--danger);color:var(--danger);}
+.btn-mini.locked{opacity:.5;border-color:var(--text-muted);color:var(--text-muted);cursor:not-allowed;}
+.bottom-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:402px;background:rgba(10,16,32,.95);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:26px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:100;}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:18px;border:1px solid transparent;background:transparent;color:var(--text-dim);font-size:.58rem;cursor:pointer;}
+.nav-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;}
+.nav-btn.active{background:rgba(37,99,235,.22);border-color:var(--blue);color:#fff;}
+.modal{position:fixed;inset:0;background:rgba(2,5,12,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:14px;z-index:999;}
+.modal.show{display:flex;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-box{background:linear-gradient(160deg,#0c1324,#070b16);border:1px solid var(--blue);border-radius:22px;padding:22px 18px;max-width:360px;width:100%;text-align:center;box-shadow:0 0 45px rgba(37,99,235,.3);}
+.success-icon{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:rgba(16,185,129,.15);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;color:var(--green);}
+.success-icon svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2.5;}
+.success-title{font-size:.88rem;color:var(--green);margin-bottom:6px;}
+.success-desc{font-family:'Segoe UI',sans-serif;font-size:.8rem;color:var(--text-dim);line-height:1.5;margin-bottom:14px;}
+.confirm-box{background:linear-gradient(160deg,#0c1324,#070b16);border:1px solid var(--blue);border-radius:22px;padding:24px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 0 40px rgba(37,99,235,.35);}
+.confirm-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:rgba(96,165,250,.12);border:2px solid var(--blue-bright);display:flex;align-items:center;justify-content:center;color:var(--blue-bright);}
+.confirm-icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.5;}
+.confirm-title{font-size:.88rem;color:#fff;margin-bottom:8px;}
+.confirm-desc{font-family:'Segoe UI',sans-serif;font-size:.82rem;color:var(--text-dim);line-height:1.5;margin-bottom:18px;}
+.confirm-actions{display:flex;gap:10px;}
+.btn-cancel{flex:1;padding:12px;border-radius:12px;border:1px solid var(--border-soft);background:rgba(255,255,255,.04);color:#fff;font-size:.7rem;font-weight:700;cursor:pointer;}
+.btn-confirm{flex:1;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;font-size:.7rem;font-weight:700;cursor:pointer;}
+.btn-confirm.danger{background:linear-gradient(135deg,#b91c1c,#dc2626);}
+.qris-box{background:linear-gradient(160deg,#0c1324,#070b16);border:1px solid var(--blue);border-radius:22px;padding:20px;max-width:360px;width:100%;text-align:center;box-shadow:0 0 45px rgba(37,99,235,.3);}
+.qris-header{font-size:.82rem;color:var(--blue-bright);margin-bottom:4px;}
+.qris-price{font-size:1.1rem;color:#fff;margin-bottom:12px;}
+.qris-img-wrap{background:#fff;border-radius:14px;padding:10px;margin:0 auto 12px;width:200px;height:200px;display:flex;align-items:center;justify-content:center;}
+.qris-img-wrap img{width:100%;height:100%;object-fit:contain;}
+.qris-timer{font-size:.95rem;color:var(--amber);margin-bottom:12px;}
+.qris-actions{display:flex;gap:8px;}
+.qris-actions button{flex:1;padding:12px;border-radius:12px;font-size:.7rem;font-weight:700;cursor:pointer;border:none;}
+.qris-cancel{background:rgba(255,255,255,.06);border:1px solid var(--border-soft)!important;color:#fff;}
+.qris-confirm{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;}
+.qris-confirm:disabled{opacity:.45;cursor:not-allowed;}
+.struk{background:#f8fafc;color:#0f172a;border-radius:14px;padding:16px;text-align:left;font-family:'Courier New',monospace;font-size:.72rem;line-height:1.65;margin-bottom:14px;}
+.struk h4{text-align:center;font-size:.82rem;margin-bottom:8px;color:#1e3a8a;}
+.struk .line{border-top:1px dashed #94a3b8;margin:8px 0;}
+.struk .row{display:flex;justify-content:space-between;gap:10px;}
+.struk .status{margin-top:8px;text-align:center;font-weight:700;color:#b45309;}
+.history-item{background:#070b16;border-left:3px solid var(--blue);border-radius:10px;padding:11px 13px;margin-bottom:9px;}
+.history-date{font-size:.56rem;color:var(--blue-bright);margin-bottom:4px;}
+.history-text{font-family:'Segoe UI',sans-serif;font-size:.8rem;color:#fff;line-height:1.4;}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-80px);background:#0c1324;border:1px solid var(--blue);color:#fff;padding:10px 18px;border-radius:12px;font-family:'Courier New',monospace;font-size:.68rem;z-index:2000;transition:.3s;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.hidden{display:none!important;}
+.fab-complaint{position:fixed;right:14px;bottom:86px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#2563eb);border:1px solid var(--blue-bright);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(37,99,235,.55);cursor:pointer;z-index:150;}
+.fab-complaint svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;}
+.fab-badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--danger);color:#fff;font-size:.6rem;display:flex;align-items:center;justify-content:center;border:2px solid #050811;}
+#complaintModal{padding:8px;}
+.chat-wrapper{display:flex;flex-direction:column;width:100%;max-width:410px;height:88vh;max-height:88vh;background:#080d1a;border:1px solid var(--blue);border-radius:20px;overflow:hidden;box-shadow:0 0 45px rgba(37,99,235,.3);}
+.chat-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0c162d;border-bottom:1px solid var(--border-soft);flex-shrink:0;}
+.chat-avatar-bot{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#38bdf8);display:flex;align-items:center;justify-content:center;font-family:'Courier New',monospace;font-weight:700;font-size:.75rem;color:#fff;flex-shrink:0;overflow:hidden;}
+.chat-avatar-bot img{width:100%;height:100%;object-fit:cover;}
+.chat-header-info h5{font-size:.78rem;color:#fff;font-family:'Courier New',monospace;}
+.chat-header-info span{font-size:.62rem;color:var(--green);}
+.chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0;}
+.chat-bubble{max-width:84%;padding:9px 12px;border-radius:14px;font-family:'Segoe UI',sans-serif;font-size:.8rem;line-height:1.45;word-break:break-word;}
+.chat-bubble.user{align-self:flex-end;background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;}
+.chat-bubble.bot{align-self:flex-start;background:#101d38;border:1px solid var(--border-soft);color:#e2e8f0;}
+.chat-time{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:.56rem;opacity:.8;margin-top:4px;font-family:'Courier New',monospace;}
+.tick-svg{width:14px;height:11px;display:inline-block;vertical-align:middle;}
+.chat-img{max-width:100%;border-radius:8px;margin-top:6px;display:block;}
+.chat-input-bar{display:flex;align-items:center;gap:8px;padding:10px;background:#0c162d;border-top:1px solid var(--border-soft);flex-shrink:0;}
+.chat-input-bar input[type="text"]{flex:1;padding:10px 12px;border-radius:99px;background:#050811;border:1px solid var(--border-soft);color:#fff;font-size:.8rem;outline:none;min-width:0;}
+.chat-icon-btn{width:38px;height:38px;border-radius:50%;background:rgba(37,99,235,.18);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--blue-bright);cursor:pointer;flex-shrink:0;}
+.chat-icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;}
+.chat-send-btn{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#2563eb);border:none;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;flex-shrink:0;}
+.chat-send-btn svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;}
+.chat-close-bar{padding:8px 12px;background:#0c162d;border-top:1px solid var(--border-soft);flex-shrink:0;}
+.chat-close-bar button{width:100%;padding:10px;border-radius:12px;border:1px solid var(--border-soft);background:rgba(255,255,255,.05);color:#fff;font-family:'Courier New',monospace;font-size:.7rem;font-weight:700;cursor:pointer;}
+.auth-logo, .home-logo, .profile-logo {
+  background-image: url("https://cdn.phototourl.com/anon/2026-12-20-f90eafb0-e5c2-42d3-92a2-bcc8ffdcafba.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.auth-logo svg, .home-logo svg, .profile-logo svg { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="authScreen">
+    <div class="auth-logo"></div>
+    <div class="auth-title">𝚋𝚊𝚍𝚊𝚔 <span>𝚜𝚝𝚘𝚛𝚎</span></div>
+    <div class="auth-sub">𝙳𝙰𝚁𝙺 𝙶𝙰𝙻𝙰𝚇𝚈 𝚂𝚈𝚂𝚃𝙴𝙼</div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tabLogin">𝙻𝙾𝙶𝙸𝙽</div>
+      <div class="auth-tab" id="tabRegister">𝙳𝙰𝙵𝚃𝙰𝚁</div>
+    </div>
+    <div class="auth-form" id="loginForm">
+      <div class="auth-field"><label>𝚄𝚂𝙴𝚁𝙽𝙰𝙼𝙴</label><input type="text" id="loginUser" placeholder="Masukkan username"></div>
+      <div class="auth-field"><label>𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳</label><input type="password" id="loginPass" placeholder="Masukkan password"></div>
+      <button class="btn-main" id="btnLogin">𝙼𝙰𝚂𝚄𝙺</button>
+      <div class="auth-msg" id="loginError"></div>
+    </div>
+    <div class="auth-form hidden" id="registerForm">
+      <div class="auth-field"><label>𝚄𝚂𝙴𝚁𝙽𝙰𝙼𝙴</label><input type="text" id="regUser" placeholder="Buat username"></div>
+      <div class="auth-field"><label>𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳</label><input type="password" id="regPass" placeholder="Buat password"></div>
+      <div class="auth-field"><label>𝙽𝙾𝙼𝙾𝚁 𝚆𝙷𝙰𝚃𝚂𝙰𝙿𝙿</label><input type="number" id="regWa" placeholder="85739601678"></div>
+      <button class="btn-main" id="btnRegister">𝙳𝙰𝙵𝚃𝙰𝚁 𝚂𝙴𝙺𝙰𝚁𝙰𝙽𝙶</button>
+      <div class="auth-msg" id="regError"></div>
+    </div>
+  </div>
+
+  <div id="mainApp" class="hidden">
+    <div class="topbar">
+      <div class="icon-btn" id="btnRefreshApk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+      <div class="brand-pill"><svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg><span><span style="color:var(--blue-bright)">𝚋𝚊𝚍𝚊𝚔</span> 𝚜𝚝𝚘𝚛𝚎</span></div>
+      <div class="icon-btn" id="btnHistoryTop"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+    </div>
+
+    <div class="page active" id="page-home">
+      <div class="home-card">
+        <div class="home-logo"></div>
+        <div class="home-brand"><span>𝚋𝚊𝚍𝚊𝚔</span> 𝚜𝚝𝚘𝚛𝚎</div>
+        <div class="home-username" id="homeAtUser">@user_nyxvo</div>
+        <div class="home-divider"></div>
+        <div class="home-stats">
+          <div class="stat-item"><div class="stat-num" id="statOnline">10</div><div class="stat-label">𝙾𝙽𝙻𝙸𝙽𝙴</div></div>
+          <div class="stat-item"><div class="stat-num" id="statOffline">5</div><div class="stat-label">𝙾𝙵𝙵𝙻𝙸𝙽𝙴</div></div>
+        </div>
+      </div>
+      <div class="hero-banner">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80" alt="Galaxy">
+        <div class="hero-caption">𝚋𝚊𝚍𝚊𝚔 𝚜𝚝𝚘𝚛𝚎 𝚍𝚊𝚛𝚔 𝚐𝚊𝚕𝚊𝚡𝚢</div>
+      </div>
+      <div class="sec-title">𝙰𝙺𝚂𝙴𝚂 𝙲𝙴𝙿𝙰𝚃</div>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="switchPage('wa')">
+          <div class="qc-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h4>𝙱𝙰𝙳𝙰𝙺 𝚆𝙰</h4><p>Suntik target pribadi</p>
+        </div>
+        <div class="quick-card" onclick="switchPage('grup')">
+          <div class="qc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h4>𝙱𝙰𝙳𝙰𝙺 𝙶𝚁𝚄𝙿</h4><p>Suntik grup WhatsApp</p>
+        </div>
+      </div>
+      <div class="sec-title">𝚄𝙿𝙶𝚁𝙰𝙳𝙴 𝚁𝙾𝙻𝙴 𝙱𝙴𝚁𝚃𝙰𝙷𝙰𝙿</div>
+      <div class="upgrade-list" id="upgradeList"></div>
+    </div>
+
+    <div class="page" id="page-wa">
+      <div class="card">
+        <div class="card-head">𝙼𝙰𝚂𝚄𝙺𝙺𝙰𝙽 𝙽𝙾𝙼𝙾𝚁 𝚆𝙷𝙰𝚃𝚂𝙰𝙿𝙿 𝙰𝙺𝚃𝙸𝙵</div>
+        <div class="input-group"><span class="prefix">+62</span><input type="number" id="waNumber" placeholder="85739601678"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">𝙿𝙸𝙻𝙸𝙷 𝙹𝙴𝙽𝙸𝚂 𝙱𝙰𝙳𝙰𝙺 𝚆𝙰</div>
+        <div class="badak-grid" id="badakList"></div>
+        <button class="btn-main" id="suntikBtn">𝚂𝚄𝙽𝚃𝙸𝙺 𝚂𝙴𝙺𝙰𝚁𝙰𝙽𝙶</button>
+      </div>
+    </div>
+
+    <div class="page" id="page-grup">
+      <div class="card" id="grupLockBanner" style="display:none;border-color:var(--amber);background:rgba(245,158,11,.08);">
+        <div class="card-head" style="color:var(--amber);">𝙰𝙺𝚂𝙴𝚂 𝚃𝙴𝚁𝙺𝚄𝙽𝙲𝙸</div>
+        <p style="font-family:'Segoe UI',sans-serif;font-size:.8rem;color:var(--text-dim);">Hanya untuk role OWNER & DEVELOPER.</p>
+      </div>
+      <div id="grupContent">
+        <div class="card">
+          <div class="card-head">𝙼𝙰𝚂𝚄𝙺𝙺𝙰𝙽 𝙻𝙸𝙽𝙺 𝙶𝚁𝚄𝙿 𝚅𝙰𝙻𝙸𝙳</div>
+          <div class="input-group"><input type="text" id="grupLink" placeholder="https://chat.whatsapp.com/..." style="padding-left:4px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">𝙿𝙸𝙻𝙸𝙷 𝙹𝙴𝙽𝙸𝚂 𝙱𝙰𝙳𝙰𝙺 𝙶𝚁𝚄𝙿</div>
+          <div class="badak-grid" id="grupBadakList"></div>
+          <button class="btn-main" id="suntikGrupBtn">𝚂𝚄𝙽𝚃𝙸𝙺 𝙶𝚁𝚄𝙿</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-profil">
+      <div class="profile-card">
+        <div class="profile-logo"></div>
+        <div class="profile-name" id="profUsername">𝙽𝚈𝚇𝚅𝙾</div>
+        <div class="role-pill" id="profRole">𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁</div>
+      </div>
+      <div class="card">
+        <div class="card-head">𝙸𝙽𝙵𝙾𝚁𝙼𝙰𝚂𝙸 𝙰𝙺𝚄𝙽</div>
+        <div class="info-row"><div class="info-left">𝚄𝚂𝙴𝚁𝙽𝙰𝙼𝙴</div><div class="info-val" id="profInfoUser">𝙽𝚈𝚇𝚅𝙾</div></div>
+        <div class="info-row"><div class="info-left">𝙹𝙴𝙽𝙸𝚂 𝚁𝙾𝙻𝙴</div><div class="info-val blue" id="profInfoRole">𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁</div></div>
+        <div class="info-row"><div class="info-left">𝙽𝙾𝙼𝙾𝚁 𝚆𝙰</div><div class="info-val" id="profInfoWa">+62...</div></div>
+      </div>
+      <div class="card hidden" id="devCreateCard">
+        <div class="card-head">𝙿𝙰𝙽𝙴𝙻 𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁 — 𝙲𝚁𝙴𝙰𝚃𝙴 𝙰𝙲𝙲𝙾𝚄𝙽𝚃</div>
+        <div class="auth-field"><label>𝚁𝙾𝙻𝙴 𝙰𝙺𝚄𝙽 𝙱𝙰𝚁𝚄</label>
+          <div class="custom-select" id="roleSelect">
+            <div class="custom-select-trigger" id="roleTrigger"><span id="roleTriggerText">𝚂𝙷𝙰𝙳𝙾𝚆</span><svg class="cs-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <div class="custom-select-menu" id="roleMenu">
+              <div class="cs-option selected" data-value="shadow">𝚂𝙷𝙰𝙳𝙾𝚆</div>
+              <div class="cs-option" data-value="predator">𝙿𝚁𝙴𝙳𝙰𝚃𝙾𝚁</div>
+              <div class="cs-option" data-value="owner">𝙾𝚆𝙽𝙴𝚁</div>
+              <div class="cs-option" data-value="free">𝙵𝚁𝙴𝙴</div>
+            </div>
+          </div>
+          <input type="hidden" id="caRole" value="shadow">
+        </div>
+        <div class="auth-field"><label>𝚄𝚂𝙴𝚁𝙽𝙰𝙼𝙴</label><input type="text" id="caUser" placeholder="Username baru"></div>
+        <div class="auth-field"><label>𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳</label><input type="text" id="caPass" placeholder="Password baru"></div>
+        <div class="auth-field"><label>𝙽𝙾𝙼𝙾𝚁 𝚆𝙷𝙰𝚃𝚂𝙰𝙿𝙿</label><input type="number" id="caWa" placeholder="85739601678"></div>
+        <button class="btn-main" id="btnCreateAccount">𝙱𝚄𝙰𝚃 𝙰𝙺𝚄𝙽 𝙱𝙰𝚁𝚄</button>
+        <div class="auth-msg" id="caMsg"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">𝚄𝙱𝙰𝙷 𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳</div>
+        <div class="auth-field"><label>𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳 𝙻𝙰𝙼𝙰</label><input type="password" id="oldPass" placeholder="Password lama"></div>
+        <div class="auth-field"><label>𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳 𝙱𝙰𝚁𝚄</label><input type="password" id="newPass" placeholder="Password baru"></div>
+        <button class="btn-main" id="btnChangePass">𝚂𝙸𝙼𝙿𝙰𝙽 𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳 𝙱𝙰𝚁𝚄</button>
+        <div class="auth-msg" id="passMsg"></div>
+      </div>
+      <button class="btn-main" id="btnHistory" style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8);margin-bottom:10px;">𝙻𝙸𝙷𝙰𝚃 𝚁𝙸𝚆𝙰𝚈𝙰𝚃 𝙰𝙺𝚃𝙸𝚅𝙸𝚃𝙰𝚂</button>
+      <button class="btn-main" id="btnLogoutProfile" style="background:linear-gradient(135deg,#7f1d1d,#b91c1c);margin-bottom:20px;">𝙻𝙾𝙶𝙾𝚄𝚃 𝙰𝙺𝚄𝙽</button>
+    </div>
+
+    <div class="page" id="page-admin">
+      <div class="card"><div class="card-head">𝙿𝙰𝙽𝙴𝙻 𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁 — 𝙳𝙰𝚃𝙰 𝚄𝚂𝙴𝚁</div><div id="adminUserList"></div></div>
+      <div class="card"><div class="card-head">𝙿𝙰𝙽𝙴𝙻 𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁 — 𝚁𝙴𝚀𝚄𝙴𝚂𝚃 𝚄𝙿𝙶𝚁𝙰𝙳𝙴</div><div id="adminUpgradeList"></div></div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-page="home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>𝙷𝙾𝙼𝙴</button>
+      <button class="nav-btn" data-page="wa"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>𝚆𝙰</button>
+      <button class="nav-btn" data-page="grup"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>𝙶𝚁𝚄𝙿</button>
+      <button class="nav-btn" data-page="profil"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>𝙿𝚁𝙾𝙵𝙸𝙻</button>
+    </nav>
+    <button class="btn-main hidden" id="adminNavBtn" style="margin-top:10px;margin-bottom:20px;">𝙱𝚄𝙺𝙰 𝙿𝙰𝙽𝙴𝙻 𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁</button>
+  </div>
+</div>
+
+<!-- TOMBOL CSS DISEMBUNYIKAN DI LOGIN -->
+<div class="fab-complaint hidden" id="fabComplaint">
+  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span class="fab-badge hidden" id="fabBadge">0</span>
+</div>
+
+<div class="modal" id="complaintModal">
+  <div class="chat-wrapper">
+    <div class="chat-header">
+      <div class="chat-avatar-bot">
+        <img src="https://cdn.phototourl.com/anon/2026-12-20-f90eafb0-e5c2-42d3-92a2-bcc8ffdcafba.png" alt="CS">
+      </div>
+      <div class="chat-header-info">
+        <h5>CSS SUPPORT BADAK STORE</h5>
+        <span>● Online — Siap Membantu</span>
+      </div>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input-bar">
+      <input type="file" id="chatFileInput" accept="image/*" style="display:none;">
+      <button class="chat-icon-btn" id="btnAttachChat"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+      <input type="text" id="chatTextInput" placeholder="Tulis keluhan Anda...">
+      <button class="chat-send-btn" id="btnSendChat"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+    </div>
+    <div class="chat-close-bar"><button id="closeComplaintBtn">𝚃𝚄𝚃𝚄𝙿 𝙲𝙷𝙰𝚃</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div id="loadingView"><div class="modal-title">𝙼𝙴𝙽𝚈𝚄𝙽𝚃𝙸𝙺𝙺𝙰𝙽 𝙵𝙸𝙻𝙴 𝙱𝙰𝙳𝙰𝙺...</div><div class="modal-sub" id="modalTarget">Target: +62...</div></div>
+    <div id="successView" class="hidden">
+      <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="success-title">𝚂𝚄𝙽𝚃𝙸𝙺 𝙱𝙴𝚁𝙷𝙰𝚂𝙸𝙻!</div>
+      <div class="success-desc">Target anda telah di tanami file badak jenis <strong id="resultName"></strong></div>
+      <button class="btn-main" id="closeModal">𝚃𝚄𝚃𝚄𝙿</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="createModal">
+  <div class="modal-box">
+    <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="success-title">𝙰𝙺𝚄𝙽 𝙱𝙴𝚁𝙷𝙰𝚂𝙸𝙻 𝙳𝙸𝙱𝚄𝙰𝚃!</div>
+    <div class="success-desc" id="createSuccessDesc"></div>
+    <button class="btn-main" id="closeCreateModal">𝚃𝚄𝚃𝚄𝙿</button>
+  </div>
+</div>
+
+<div class="modal" id="historyModal">
+  <div class="modal-box" style="max-width:390px;">
+    <div class="modal-title" style="margin-bottom:14px;font-size:.88rem;">𝚁𝙸𝚆𝙰𝚈𝙰𝚃 𝙰𝙺𝚃𝙸𝚅𝙸𝚃𝙰𝚂 𝙰𝙽𝙳𝙰</div>
+    <div id="historyList" style="max-height:55vh;overflow-y:auto;text-align:left;"></div>
+    <button class="btn-main" id="closeHistory" style="margin-top:14px;">𝚃𝚄𝚃𝚄𝙿</button>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal">
+  <div class="confirm-box">
+    <div class="confirm-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    <div class="confirm-title" id="confirmTitle">𝙺𝙾𝙽𝙵𝙸𝚁𝙼𝙰𝚂𝙸</div>
+    <div class="confirm-desc" id="confirmDesc">Apakah Anda yakin?</div>
+    <div class="confirm-actions">
+      <button class="btn-cancel" id="confirmCancel">𝙱𝙰𝚃𝙰𝙻</button>
+      <button class="btn-confirm" id="confirmOk">𝙾𝙺𝙴</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="qrisModal">
+  <div class="qris-box">
+    <div class="qris-header" id="qrisRoleTitle">𝚄𝙿𝙶𝚁𝙰𝙳𝙴 𝚁𝙾𝙻𝙴</div>
+    <div class="qris-price" id="qrisPrice">Rp 5.000</div>
+    <div class="qris-img-wrap"><img src="https://cdn.phototourl.com/anon/2026-12-20-32f90bb4-52c1-4ab8-aa53-4efc4b511d2a.jpg" alt="QRIS"></div>
+    <div class="qris-timer" id="qrisTimer">15:00</div>
+    <div class="qris-actions">
+      <button class="qris-cancel" id="qrisCancelBtn">𝙱𝙰𝚃𝙰𝙻</button>
+      <button class="qris-confirm" id="qrisConfirmBtn">𝙺𝙾𝙽𝙵𝙸𝚁𝙼𝙰𝚂𝙸</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="strukModal">
+  <div class="qris-box">
+    <div class="qris-header" style="margin-bottom:10px;">𝚂𝚃𝚁𝚄𝙺 𝙿𝙴𝙼𝙱𝙰𝚈𝙰𝚁𝙰𝙽</div>
+    <div class="struk" id="strukContent"></div>
+    <button class="btn-main" id="closeStrukBtn">𝚃𝚄𝚃𝚄𝙿</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const OLD_KEYS = ['badakstore_users_v26','badakstore_users_v25','badakstore_users_v24','badakstore_users_v23','badakstore_users_v22','badakstore_users_v21','badakstore_users_v20','badakstore_users_v19','badakstore_users_v17','wakbadak_users_v7','wakbadak_users'];
+let migratedUsers = null;
+for (const k of OLD_KEYS) {
+  const raw = localStorage.getItem(k);
+  if (raw) { try { const parsed = JSON.parse(raw); if (Array.isArray(parsed) && parsed.length) { migratedUsers = parsed; break; } } catch(e) {} }
+}
+function enforceDeveloperActive(list) {
+  const dev = list.find(u => u.role === 'developer' || (u.username || '').toLowerCase() === 'nyxvo');
+  if (dev) {
+    dev.role = 'developer'; dev.active = true; dev.banned = false;
+    if (!dev.username) dev.username = 'nyxvo';
+    if (!dev.password) dev.password = 'nyxvo217';
+    if (!dev.wa) dev.wa = '6285739601678';
+  } else {
+    list.unshift({ username: 'nyxvo', password: 'nyxvo217', wa: '6285739601678', role: 'developer', active: true, banned: false });
+  }
+  return list;
+}
+const DB = {
+  users: enforceDeveloperActive(
+    JSON.parse(localStorage.getItem('badakstore_users_v27_1') || 'null') ||
+    migratedUsers ||
+    [
+      { username: 'nyxvo', password: 'nyxvo217', wa: '6285739601678', role: 'developer', active: true, banned: false },
+      { username: 'kyzeen', password: '123456', wa: '6285739601678', role: 'free', active: true, banned: false }
+    ]
+  ),
+  history: JSON.parse(localStorage.getItem('badakstore_history_v27_1') || '[]'),
+  upgrades: JSON.parse(localStorage.getItem('badakstore_upgrades_v27_1') || '[]'),
+  chats: JSON.parse(localStorage.getItem('badakstore_chats_v27_1') || '[]'),
+  session: localStorage.getItem('badakstore_session_v27_1') || null,
+  save() {
+    enforceDeveloperActive(this.users);
+    localStorage.setItem('badakstore_users_v27_1', JSON.stringify(this.users));
+    localStorage.setItem('badakstore_history_v27_1', JSON.stringify(this.history));
+    localStorage.setItem('badakstore_upgrades_v27_1', JSON.stringify(this.upgrades));
+    localStorage.setItem('badakstore_chats_v27_1', JSON.stringify(this.chats));
+    if (this.session) localStorage.setItem('badakstore_session_v27_1', this.session);
+    else localStorage.removeItem('badakstore_session_v27_1');
+  }
+};
+DB.save();
+
+const ROLE_LABELS = { free:'𝙵𝚁𝙴𝙴', shadow:'𝚂𝙷𝙰𝙳𝙾𝚆', predator:'𝙿𝚁𝙴𝙳𝙰𝚃𝙾𝚁', owner:'𝙾𝚆𝙽𝙴𝚁', developer:'𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁' };
+const ROLE_PRICES = { shadow: 5000, predator: 10000, owner: 15000 };
+const ROLE_ORDER = ['free','shadow','predator','owner','developer'];
+const WA_BADAKS = [
+  { id:'25', name:'𝙱𝙰𝙳𝙰𝙺 𝟸𝟻 𝙲𝙷𝙰𝚃', desc:'25 target chat', icon:'chat' },
+  { id:'50', name:'𝙱𝙰𝙳𝙰𝙺 𝟻𝟶 𝙲𝙷𝙰𝚃', desc:'50 target chat', icon:'chat' },
+  { id:'100', name:'𝙱𝙰𝙳𝙰𝙺 𝟷𝟶𝟶 𝙲𝙷𝙰𝚃', desc:'100 target chat', icon:'chat', lockedFor:['free'] },
+  { id:'250', name:'𝙱𝙰𝙳𝙰𝙺 𝟸𝟻𝟶 𝙲𝙷𝙰𝚃', desc:'250 target chat', icon:'chat', lockedFor:['free'] },
+  { id:'v1', name:'𝙱𝙰𝙳𝙰𝙺 𝚅𝟷', desc:'Badak WA V1', icon:'bolt' },
+  { id:'v2f', name:'𝙱𝙰𝙳𝙰𝙺 𝚅𝟸𝙵', desc:'Force V2F', icon:'bolt' },
+  { id:'kenon', name:'𝙱𝙰𝙳𝙰𝙺 𝙺𝙴𝙽𝙾𝙽', desc:'Spam bertubi', icon:'flame', lockedFor:['free','shadow'] },
+  { id:'bug', name:'𝙱𝙰𝙳𝙰𝙺 𝙱𝚄𝙶', desc:'Crash sistem', icon:'bug', lockedFor:['free','shadow'] },
+  { id:'nokos', name:'𝙱𝙰𝙳𝙰𝙺 𝙽𝙾𝙺𝙾𝚂', desc:'Virtual intercept', icon:'key', lockedFor:['free','shadow'] }
+];
+const GRUP_BADAKS = [
+  { id:'gbv1', name:'𝙶𝙱 𝚅𝟷', desc:'Badak Grup V1' },
+  { id:'gbv2f', name:'𝙶𝙱 𝚅𝟸𝙵', desc:'Force v2 grup' },
+  { id:'antikenon', name:'𝙰𝙽𝚃𝙸 𝙺𝙴𝙽𝙾𝙽', desc:'Pertahanan grup' },
+  { id:'kebalbug', name:'𝙺𝙴𝙱𝙰𝙻 𝙱𝚄𝙶', desc:'Imun bug' }
+];
+let currentUser = null, statInterval = null, confirmCallback = null, qrisState = null, pendingChatImage = null;
+
+function iconSvg(t){
+  const m = {
+    chat:'<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+    bolt:'<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    flame:'<svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+    bug:'<svg viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M20 13h-4M4 13h4"/></svg>',
+    key:'<svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777z"/></svg>',
+    lock:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+  };
+  return m[t] || m.bolt;
+}
+function tickSvg(state){
+  if (state === 'one') return `<svg class="tick-svg" viewBox="0 0 16 11" fill="none" stroke="#94a3b8" stroke-width="1.8"><polyline points="2,6 6,10 14,2"/></svg>`;
+  if (state === 'two-gray') return `<svg class="tick-svg" viewBox="0 0 18 11" fill="none" stroke="#94a3b8" stroke-width="1.8"><polyline points="1,6 5,10 12,2"/><polyline points="6,6 10,10 17,2"/></svg>`;
+  return `<svg class="tick-svg" viewBox="0 0 18 11" fill="none" stroke="#38bdf8" stroke-width="1.8"><polyline points="1,6 5,10 12,2"/><polyline points="6,6 10,10 17,2"/></svg>`;
+}
+function nowStr(){ const d=new Date(),p=n=>String(n).padStart(2,'0'); return `${p(d.getDate())}/${p(d.getMonth()+1)}/${String(d.getFullYear()).slice(-2)}, ${p(d.getHours())}.${p(d.getMinutes())} · ${currentUser?currentUser.username.toUpperCase():'SYSTEM'}`; }
+function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
+function addHistory(t){ DB.history.unshift({ date:nowStr(), text:t, user:currentUser?currentUser.username:'SYSTEM' }); if(DB.history.length>200) DB.history.pop(); DB.save(); }
+function getUser(u){ return DB.users.find(x=>(x.username||'').toLowerCase()===u.toLowerCase()); }
+function fmtRp(n){ return 'Rp '+n.toLocaleString('id-ID'); }
+
+function generateBotReply(text) {
+  const q = text.toLowerCase();
+  if (q.includes('cara pakai') || q.includes('cara menggunakan') || q.includes('gimana pakai') || q.includes('cara kerja')) {
+    return 'Cara menggunakan BADAK STORE:\n1. Login/daftar akun (otomatis role FREE).\n2. Buka menu WA untuk suntik nomor, atau GRUP untuk link grup (khusus OWNER/DEVELOPER).\n3. Pilih jenis badak sesuai role.\n4. Masukkan nomor/link valid lalu tekan SUNTIK.\n5. Upgrade role bertahap: FREE -> SHADOW -> PREDATOR -> OWNER via menu Home.';
+  }
+  if (q.includes('upgrade') || q.includes('belum masuk') || q.includes('belum dikonfirmasi') || q.includes('pending')) {
+    return 'Baik, keluhan upgrade Anda dicatat. Mohon lampirkan:\n1. Bukti TF valid\n2. Bukti QRIS belum kadaluwarsa\n3. Username Anda\n4. ID Pesanan (contoh: BDK-xxxxxx)\nDeveloper akan segera memverifikasi.';
+  }
+  if (q.includes('cara upgrade') || q.includes('tahap') || q.includes('naik role') || q.includes('beli role')) {
+    return 'Upgrade role bertahap:\n- FREE -> SHADOW (Rp5.000)\n- SHADOW -> PREDATOR (Rp10.000)\n- PREDATOR -> OWNER (Rp15.000)\nTekan BELI, scan QRIS (15 menit), konfirmasi, simpan struk ID Pesanan.';
+  }
+  if (q.includes('link') || q.includes('grup') || q.includes('grup wa')) {
+    return 'Untuk Badak Grup pastikan link undangan valid (format chat.whatsapp.com/... min 15 karakter, parameter ?s=cl boleh) dan grup aktif.';
+  }
+  if (q.includes('nomor') || q.includes('wa tidak valid') || q.includes('nomor mati')) {
+    return 'Nomor WA harus diawali 8 setelah +62, panjang 9-13 digit, bukan angka berulang/palsu. Contoh valid: 85739601678.';
+  }
+  if (q.includes('password') || q.includes('login') || q.includes('akun') || q.includes('lupa')) {
+    return 'Pastikan username & password benar. Jika lupa, hubungi Developer dengan username dan bukti kepemilikan.';
+  }
+  if (q.includes('harga') || q.includes('bayar') || q.includes('qris')) {
+    return 'Harga: Shadow Rp5.000, Predator Rp10.000, Owner Rp15.000. QRIS berlaku 15 menit, lewat batas transaksi hangus.';
+  }
+  if (q.includes('gagal') || q.includes('error') || q.includes('tidak bisa')) {
+    return 'Jelaskan langkah kejadian dan lampirkan screenshot error agar Developer bisa cek lebih lanjut.';
+  }
+  return null;
+}
+
+function renderChat() {
+  const body = document.getElementById('chatBody'); body.innerHTML = '';
+  const isDev = currentUser.role === 'developer';
+  let msgs = isDev ? DB.chats : DB.chats.filter(c => c.username === currentUser.username);
+  if (!msgs.length) {
+    body.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:.78rem;padding:20px;">Belum ada percakapan. Tulis keluhan Anda di bawah.</div>';
+    return;
+  }
+  msgs.forEach((m) => {
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ' + (m.sender === 'user' ? 'user' : 'bot');
+    const time = new Date(m.time).toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+    let tickHtml = '';
+    if (m.sender === 'user') {
+      if (m.readByDev) tickHtml = tickSvg('two-blue');
+      else if (m.botReplied) tickHtml = tickSvg('two-gray');
+      else tickHtml = tickSvg('one');
+    }
+    let html = '';
+    if (m.image) html += `<img src="${m.image}" class="chat-img">`;
+    if (m.text) html += `<div>${m.text}</div>`;
+    html += `<span class="chat-time">${m.sender === 'user' ? currentUser.username : (m.sender === 'dev' ? 'Developer' : 'CS Bot')} • ${time} ${tickHtml}</span>`;
+    div.innerHTML = html;
+    body.appendChild(div);
+  });
+  body.scrollTop = body.scrollHeight;
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatTextInput'); const text = input.value.trim();
+  if (!text && !pendingChatImage) return;
+  const isDev = currentUser.role === 'developer';
+  if (isDev) {
+    const lastUserMsg = [...DB.chats].reverse().find(c => c.sender === 'user');
+    const targetUser = lastUserMsg ? lastUserMsg.username : 'unknown';
+    DB.chats.push({ id:Date.now(), username:targetUser, sender:'dev', text:text||'[Foto]', image:pendingChatImage||null, time:Date.now() });
+    DB.chats.forEach(c => { if (c.username === targetUser && c.sender === 'user') c.readByDev = true; });
+    addHistory(`Developer membalas chat ${targetUser}`);
+  } else {
+    const newMsgId = Date.now();
+    DB.chats.push({ id:newMsgId, username:currentUser.username, sender:'user', text:text||'', image:pendingChatImage||null, time:Date.now(), botReplied:false, readByDev:false });
+    const botReply = generateBotReply(text);
+    if (botReply) {
+      setTimeout(() => {
+        DB.chats.push({ id:Date.now()+1, username:currentUser.username, sender:'bot', text:botReply, image:null, time:Date.now() });
+        const target = DB.chats.find(c => c.id === newMsgId);
+        if (target) target.botReplied = true;
+        DB.save(); renderChat(); updateComplaintBadge();
+      }, 500);
+    }
+  }
+  DB.save(); input.value = ''; pendingChatImage = null; renderChat(); updateComplaintBadge();
+}
+document.getElementById('btnSendChat').onclick = sendChatMessage;
+document.getElementById('chatTextInput').addEventListener('keypress', e => { if(e.key === 'Enter') sendChatMessage(); });
+document.getElementById('btnAttachChat').onclick = () => document.getElementById('chatFileInput').click();
+document.getElementById('chatFileInput').onchange = (e) => {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { pendingChatImage = reader.result; showToast('𝙵𝙾𝚃𝙾 𝙳𝙸𝙻𝙰𝙼𝙿𝙸𝚁𝙺𝙰𝙽'); };
+  reader.readAsDataURL(file);
+};
+function updateComplaintBadge() {
+  if (!currentUser) return;
+  const badge = document.getElementById('fabBadge');
+  let count = 0;
+  if (currentUser.role === 'developer') count = DB.chats.filter(c => c.sender === 'user' && !c.readByDev).length;
+  else count = DB.chats.filter(c => c.username === currentUser.username && c.sender !== 'user').length;
+  badge.textContent = count > 99 ? '99+' : count;
+  badge.classList.toggle('hidden', count === 0);
+}
+document.getElementById('fabComplaint').onclick = () => {
+  renderChat(); document.getElementById('complaintModal').classList.add('show');
+  if (currentUser.role === 'developer') {
+    DB.chats.forEach(c => { if (c.sender === 'user') c.readByDev = true; });
+    DB.save(); renderChat(); updateComplaintBadge();
+  }
+};
+document.getElementById('closeComplaintBtn').onclick = () => document.getElementById('complaintModal').classList.remove('show');
+
+document.getElementById('tabLogin').onclick = () => { document.getElementById('tabLogin').classList.add('active'); document.getElementById('tabRegister').classList.remove('active'); document.getElementById('loginForm').classList.remove('hidden'); document.getElementById('registerForm').classList.add('hidden'); };
+document.getElementById('tabRegister').onclick = () => { document.getElementById('tabRegister').classList.add('active'); document.getElementById('tabLogin').classList.remove('active'); document.getElementById('registerForm').classList.remove('hidden'); document.getElementById('loginForm').classList.add('hidden'); };
+
+document.getElementById('btnLogin').onclick = () => {
+  const u = document.getElementById('loginUser').value.trim(), p = document.getElementById('loginPass').value, err = document.getElementById('loginError'); err.textContent = '';
+  if(!u||!p){ err.textContent='𝚄𝚜𝚎𝚛𝚗𝚊𝚖𝚎 & 𝚙𝚊𝚜𝚜𝚠𝚘𝚛𝚍 𝚠𝚊𝚓𝚒𝚋 𝚍𝚒𝚒𝚜𝚒!'; return; }
+  const user = getUser(u);
+  if(!user || user.password!==p){ err.textContent='𝚄𝚜𝚎𝚛𝚗𝚊𝚖𝚎 𝚊𝚝𝚊𝚞 𝚙𝚊𝚜𝚜𝚠𝚘𝚛𝚍 𝚜𝚊𝚕𝚊𝚑!'; return; }
+  if(user.role !== 'developer'){
+    if(user.banned){ err.textContent='𝙰𝚔𝚞𝚗 𝙰𝙽𝙳𝙰 𝚃𝙴𝙻𝙰𝙷 𝙳𝙸𝙱𝙰𝙽𝙽𝙴𝙳!'; return; }
+    if(!user.active){ err.textContent='𝙰𝚔𝚞𝚗 𝚍𝚒𝚗𝚘𝚗𝚊𝚔𝚝𝚒𝚏𝚔𝚊𝚗!'; return; }
+  } else { user.active = true; user.banned = false; DB.save(); }
+  currentUser = user; DB.session = user.username; DB.save();
+  addHistory('Login sebagai ' + ROLE_LABELS[user.role]);
+  enterApp();
+};
+document.getElementById('btnRegister').onclick = () => {
+  const u = document.getElementById('regUser').value.trim(), p = document.getElementById('regPass').value, w = document.getElementById('regWa').value.trim(), err = document.getElementById('regError'); err.textContent = '';
+  if(!u||!p||!w){ err.textContent='𝚂𝚎𝚖𝚞𝚊 𝚍𝚊𝚝𝚊 𝚠𝚊𝚓𝚒𝚋 𝚍𝚒𝚒𝚜𝚒!'; return; }
+  if(getUser(u)){ err.textContent='𝚄𝚜𝚎𝚛𝚗𝚊𝚖𝚎 𝚜𝚞𝚍𝚊𝚑 𝚍𝚒𝚙𝚊𝚔𝚊𝚒!'; return; }
+  let num = w.replace(/\D/g,''); if(num.startsWith('0')) num=num.substring(1);
+  DB.users.push({ username:u, password:p, wa:num, role:'free', active:true, banned:false }); DB.save();
+  err.style.color='#10b981'; err.textContent='𝙿𝚎𝚗𝚍𝚊𝚏𝚝𝚊𝚛𝚊𝚗 𝚋𝚎𝚛𝚑𝚊𝚜𝚒𝚕! 𝚁𝚘𝚕𝚎: 𝙵𝚁𝙴𝙴';
+  setTimeout(()=>{ document.getElementById('tabLogin').click(); document.getElementById('loginUser').value=u; document.getElementById('regError').textContent=''; err.style.color='#f87171'; }, 1000);
+};
+
+function enterApp() {
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('mainApp').classList.remove('hidden');
+  document.getElementById('fabComplaint').classList.remove('hidden'); // muncul hanya setelah login
+  refreshProfile(); renderBadakWA(); renderBadakGrup(); refreshAdmin();
+  startOnlineStats(); updateComplaintBadge(); renderUpgrades();
+  document.getElementById('adminNavBtn').classList.toggle('hidden', currentUser.role !== 'developer');
+  document.getElementById('devCreateCard').classList.toggle('hidden', currentUser.role !== 'developer');
+  if (currentUser.role === 'developer') {
+    DB.chats.forEach(c => { if (c.sender === 'user') c.readByDev = true; });
+    DB.save();
+  }
+  window.scrollTo(0, 0);
+}
+function logout() {
+  DB.session=null; currentUser=null; DB.save();
+  document.getElementById('fabComplaint').classList.add('hidden');
+  location.reload();
+}
+function showConfirm(title, desc, okText, isDanger, cb) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmDesc').textContent = desc;
+  const ok = document.getElementById('confirmOk');
+  ok.textContent = okText || '𝙾𝙺𝙴';
+  ok.className = 'btn-confirm' + (isDanger ? ' danger' : '');
+  confirmCallback = cb;
+  document.getElementById('confirmModal').classList.add('show');
+}
+document.getElementById('btnLogoutProfile').onclick = () => showConfirm('𝙻𝙾𝙶𝙾𝚄𝚃', 'Yakin ingin keluar dari akun?', '𝙻𝙾𝙶𝙾𝚄𝚃', true, logout);
+document.getElementById('confirmCancel').onclick = () => { document.getElementById('confirmModal').classList.remove('show'); confirmCallback=null; };
+document.getElementById('confirmOk').onclick = () => { document.getElementById('confirmModal').classList.remove('show'); if(confirmCallback) confirmCallback(); confirmCallback=null; };
+document.getElementById('btnRefreshApk').onclick = function(){ this.classList.add('spin'); setTimeout(()=>location.reload(), 500); };
+
+function renderUpgrades() {
+  const list = document.getElementById('upgradeList'); if (!list) return;
+  const order = ['shadow','predator','owner'];
+  const labels = { shadow:'𝚁𝙾𝙻𝙴 𝚂𝙷𝙰𝙳𝙾𝚆', predator:'𝚁𝙾𝙻𝙴 𝙿𝚁𝙴𝙳𝙰𝚃𝙾𝚁', owner:'𝚁𝙾𝙻𝙴 𝙾𝚆𝙽𝙴𝚁' };
+  const badges = { shadow:'𝚂𝙷', predator:'𝙿𝚁', owner:'𝙾𝚆' };
+  const descs = { shadow:'Tahap 1 - Buka Kenon & Bug', predator:'Tahap 2 - Semua Badak WA', owner:'Tahap 3 - Semua Fitur + Grup' };
+  const curIdx = ROLE_ORDER.indexOf(currentUser.role);
+  list.innerHTML = '';
+  order.forEach((role) => {
+    const targetIdx = ROLE_ORDER.indexOf(role);
+    let locked = false, btnText = '𝙱𝙴𝙻𝙸';
+    if (currentUser.role === 'developer' || currentUser.role === 'owner') { locked = true; btnText = '𝙼𝙰𝙺𝚂𝙸𝙼𝙰𝙻'; }
+    else if (targetIdx > curIdx + 1) { locked = true; btnText = '𝚃𝙰𝙷𝙰𝙿 ' + (targetIdx - 1) + ' 𝙳𝚄𝙻𝚄'; }
+    else if (targetIdx <= curIdx) { locked = true; btnText = '𝚂𝚄𝙳𝙰𝙷 𝙿𝚄𝙽𝚈𝙰'; }
+    const card = document.createElement('div');
+    card.className = 'upgrade-card' + (locked ? ' locked' : '');
+    card.innerHTML = `<div class="upgrade-left"><div class="upgrade-badge">${badges[role]}</div><div class="upgrade-info"><h4>${labels[role]}</h4><p>${descs[role]}</p></div></div><div style="display:flex;align-items:center;gap:8px;"><span class="upgrade-price">${fmtRp(ROLE_PRICES[role])}</span><button class="btn-buy ${locked?'disabled':''}" ${locked?'disabled':''} onclick="buyRole('${role}')">${btnText}</button></div>`;
+    list.appendChild(card);
+  });
+}
+
+function refreshProfile() {
+  const u = currentUser;
+  document.getElementById('homeAtUser').textContent = '@user_' + u.username.toLowerCase();
+  document.getElementById('profUsername').textContent = u.username.toUpperCase();
+  document.getElementById('profRole').textContent = ROLE_LABELS[u.role];
+  document.getElementById('profInfoUser').textContent = u.username.toUpperCase();
+  document.getElementById('profInfoRole').textContent = ROLE_LABELS[u.role];
+  document.getElementById('profInfoWa').textContent = '+' + (u.wa || '-');
+  const locked = u.role !== 'owner' && u.role !== 'developer';
+  document.getElementById('grupLockBanner').style.display = locked ? 'block' : 'none';
+  document.getElementById('grupContent').style.display = locked ? 'none' : 'block';
+}
+
+let selectedBadak = '25';
+function renderBadakWA() {
+  const list = document.getElementById('badakList'); list.innerHTML = '';
+  WA_BADAKS.forEach(b => {
+    const locked = b.lockedFor && b.lockedFor.includes(currentUser.role);
+    const el = document.createElement('div');
+    el.className = 'badak-item' + (b.id===selectedBadak?' selected':'') + (locked?' locked':'');
+    el.innerHTML = `<div class="badak-icon">${iconSvg(b.icon)}</div><div class="badak-name">${b.name} ${locked?`<span class="lock-badge">${iconSvg('lock')}</span>`:''}</div><div class="badak-desc">${locked?'Terkunci':b.desc}</div>`;
+    el.onclick = () => { if(locked){ showToast('𝚃𝚎𝚛𝚔𝚞𝚗𝚌𝚒'); return; } document.querySelectorAll('#badakList .badak-item').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); selectedBadak=b.id; };
+    list.appendChild(el);
+  });
+}
+let selectedGrupBadak = 'gbv1';
+function renderBadakGrup() {
+  const list = document.getElementById('grupBadakList'); list.innerHTML = '';
+  GRUP_BADAKS.forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'badak-item' + (b.id===selectedGrupBadak?' selected':'');
+    el.innerHTML = `<div class="badak-name">${b.name}</div><div class="badak-desc">${b.desc}</div>`;
+    el.onclick = () => { document.querySelectorAll('#grupBadakList .badak-item').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); selectedGrupBadak=b.id; };
+    list.appendChild(el);
+  });
+}
+
+function switchPage(id){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchPage(b.dataset.page));
+document.getElementById('adminNavBtn').onclick = () => { document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('page-admin').classList.add('active'); refreshAdmin(); window.scrollTo(0,0); };
+
+function buyRole(role) {
+  const price = ROLE_PRICES[role]; if(!price) return;
+  qrisState = { role, price, expiresAt: Date.now()+15*60*1000, timer:null };
+  document.getElementById('qrisRoleTitle').textContent = '𝚄𝙿𝙶𝚁𝙰𝙳𝙴 ' + ROLE_LABELS[role];
+  document.getElementById('qrisPrice').textContent = fmtRp(price);
+  document.getElementById('qrisModal').classList.add('show');
+  if(qrisState.timer) clearInterval(qrisState.timer);
+  qrisState.timer = setInterval(()=>{
+    const left = Math.max(0, Math.floor((qrisState.expiresAt-Date.now())/1000));
+    document.getElementById('qrisTimer').textContent = `${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+    if(left<=0){ clearInterval(qrisState.timer); document.getElementById('qrisModal').classList.remove('show'); showToast('𝚃𝚁𝙰𝙽𝚂𝙰𝙺𝚂𝙸 𝙷𝙰𝙽𝙶𝚄𝚂'); }
+  }, 1000);
+}
+document.getElementById('qrisCancelBtn').onclick = () => { if(qrisState) clearInterval(qrisState.timer); document.getElementById('qrisModal').classList.remove('show'); };
+document.getElementById('qrisConfirmBtn').onclick = () => {
+  if(!qrisState) return;
+  const id = 'BDK-'+Date.now().toString().slice(-6);
+  DB.upgrades.unshift({ id, username:currentUser.username, role:qrisState.role, price:qrisState.price, status:'pending', createdAt:Date.now() });
+  DB.save(); clearInterval(qrisState.timer); document.getElementById('qrisModal').classList.remove('show');
+  const d = new Date();
+  const tgl = d.toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  document.getElementById('strukContent').innerHTML = `<h4>BADAK STORE</h4><div class="line"></div><div class="row"><span>ID PESANAN</span><span>${id}</span></div><div class="row"><span>USERNAME</span><span>${currentUser.username}</span></div><div class="row"><span>ROLE</span><span>${ROLE_LABELS[qrisState.role]}</span></div><div class="row"><span>HARGA</span><span>${fmtRp(qrisState.price)}</span></div><div class="row"><span>WAKTU</span><span>${tgl}</span></div><div class="line"></div><div class="status">𝙼𝙴𝙽𝚄𝙽𝙶𝙶𝚄 𝙺𝙾𝙽𝙵𝙸𝚁𝙼𝙰𝚂𝙸 𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁</div>`;
+  document.getElementById('strukModal').classList.add('show');
+  addHistory(`Request upgrade ${ROLE_LABELS[qrisState.role]} (${id})`);
+};
+document.getElementById('closeStrukBtn').onclick = () => document.getElementById('strukModal').classList.remove('show');
+
+document.getElementById('suntikBtn').onclick = () => {
+  const raw = document.getElementById('waNumber').value.trim(); if(!raw){ showToast('𝙼𝚊𝚜𝚞𝚔𝚔𝚊𝚗 𝚗𝚘𝚖𝚘𝚛'); return; }
+  startInject('+62'+raw, WA_BADAKS.find(b=>b.id===selectedBadak).name, `Kirim badak ke +62${raw}`, 'waNumber');
+};
+document.getElementById('suntikGrupBtn').onclick = () => {
+  const raw = document.getElementById('grupLink').value.trim(); if(!raw){ showToast('𝙼𝚊𝚜𝚞𝚔𝚔𝚊𝚗 𝚕𝚒𝚗𝚔'); return; }
+  startInject(raw, GRUP_BADAKS.find(b=>b.id===selectedGrupBadak).name, `Suntik grup ${raw}`, 'grupLink');
+};
+function startInject(target, name, hist, clearId){
+  document.getElementById('modal').classList.add('show');
+  document.getElementById('loadingView').classList.remove('hidden');
+  document.getElementById('successView').classList.add('hidden');
+  document.getElementById('modalTarget').textContent = target;
+  setTimeout(()=>{
+    document.getElementById('loadingView').classList.add('hidden');
+    document.getElementById('successView').classList.remove('hidden');
+    document.getElementById('resultName').textContent = name;
+    addHistory(hist);
+    if(clearId) document.getElementById(clearId).value = '';
+  }, 1500);
+}
+document.getElementById('closeModal').onclick = () => document.getElementById('modal').classList.remove('show');
+
+document.getElementById('btnHistory').onclick = () => {
+  const list = document.getElementById('historyList'); list.innerHTML = '';
+  const my = DB.history.filter(h=>h.user===currentUser.username);
+  if(!my.length) list.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:.8rem;">Belum ada riwayat.</div>';
+  else my.forEach(h=>{ list.innerHTML += `<div class="history-item"><div class="history-date">${h.date}</div><div class="history-text">${h.text}</div></div>`; });
+  document.getElementById('historyModal').classList.add('show');
+};
+document.getElementById('btnHistoryTop').onclick = () => document.getElementById('btnHistory').click();
+document.getElementById('closeHistory').onclick = () => document.getElementById('historyModal').classList.remove('show');
+
+function refreshAdmin(){
+  if(!currentUser || currentUser.role!=='developer') return;
+  const c = document.getElementById('adminUserList'); c.innerHTML='';
+  DB.users.forEach((u,i)=>{
+    const isDev = u.role === 'developer';
+    const waStr = u.wa ? (String(u.wa).startsWith('62') ? '+' + u.wa : '+62' + String(u.wa).replace(/^0/,'')) : '-';
+    const statusLabel = isDev ? '𝙳𝙴𝚅𝙴𝙻𝙾𝙿𝙴𝚁' : (u.banned ? '𝙱𝙰𝙽𝙽𝙴𝙳' : (u.active ? '𝙰𝙺𝚃𝙸𝙵' : '𝙽𝙾𝙽𝙰𝙺𝚃𝙸𝙵'));
+    const statusColor = isDev ? 'var(--blue-bright)' : (u.banned ? '#f87171' : (u.active ? '#10b981' : '#f59e0b'));
+    c.innerHTML += `
+      <div class="admin-user">
+        <div class="admin-row"><b>𝚄𝚂𝙴𝚁𝙽𝙰𝙼𝙴</b><span>${u.username}</span></div>
+        <div class="admin-row"><b>𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳</b><span>${u.password}</span></div>
+        <div class="admin-row"><b>𝙽𝙾 𝚆𝙰</b><span>${waStr}</span></div>
+        <div class="admin-row"><b>𝚁𝙾𝙻𝙴</b><span style="color:var(--blue-bright)">${ROLE_LABELS[u.role] || u.role}</span></div>
+        <div class="admin-row"><b>𝚂𝚃𝙰𝚃𝚄𝚂</b><span style="color:${statusColor}">${statusLabel}</span></div>
+        <div class="admin-actions">
+          ${isDev ? `
+            <button class="btn-mini locked" disabled>𝚃𝙴𝚁𝙺𝚄𝙽𝙲𝙸</button>
+            <button class="btn-mini locked" disabled>𝙱𝙰𝙽𝙽𝙴𝙳</button>
+            <button class="btn-mini locked" disabled>𝚄𝙿𝙶𝚁𝙰𝙳𝙴</button>
+            <button class="btn-mini locked" disabled>𝙷𝙰𝙿𝚄𝚂</button>
+          ` : `
+            <button class="btn-mini ${u.active?'danger':'green'}" onclick="toggleUser(${i})">${u.active?'𝙽𝙾𝙽𝙰𝙺𝚃𝙸𝙵':'𝙰𝙺𝚃𝙸𝙵'}</button>
+            <button class="btn-mini ${u.banned?'amber':'danger'}" onclick="banUser(${i})">${u.banned?'𝚄𝙽𝙱𝙰𝙽':'𝙱𝙰𝙽𝙽𝙴𝙳'}</button>
+            <button class="btn-mini" onclick="cycleUserRole(${i})">𝚄𝙿𝙶𝚁𝙰𝙳𝙴</button>
+            <button class="btn-mini danger" onclick="deleteUser(${i})">𝙷𝙰𝙿𝚄𝚂</button>
+          `}
+        </div>
+      </div>`;
+  });
+  const uList = document.getElementById('adminUpgradeList'); uList.innerHTML='';
+  if(!DB.upgrades.length) uList.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:14px;font-size:.78rem;">Belum ada request upgrade.</div>';
+  DB.upgrades.forEach((r,i)=>{
+    const statusColor = r.status==='approved'?'#10b981':r.status==='rejected'?'#f87171':'#f59e0b';
+    uList.innerHTML += `<div class="admin-user"><div class="admin-row"><b>𝙸𝙳 𝙿𝙴𝚂𝙰𝙽𝙰𝙽</b><span>${r.id}</span></div><div class="admin-row"><b>𝚄𝚂𝙴𝚁</b><span>${r.username}</span></div><div class="admin-row"><b>𝚁𝙾𝙻𝙴</b><span>${ROLE_LABELS[r.role]}</span></div><div class="admin-row"><b>𝚂𝚃𝙰𝚃𝚄𝚂</b><span style="color:${statusColor}">${r.status.toUpperCase()}</span></div>${r.status==='pending'?`<div class="admin-actions"><button class="btn-mini green" onclick="approveUpgrade(${i})">𝙰𝙿𝙿𝚁𝙾𝚅𝙴</button><button class="btn-mini danger" onclick="rejectUpgrade(${i})">𝚃𝙾𝙻𝙰𝙺</button></div>`:''}</div>`;
+  });
+}
+window.toggleUser = i => {
+  if (DB.users[i].role === 'developer') { showToast('𝙰𝚔𝚞𝚗 𝚍𝚎𝚟𝚎𝚕𝚘𝚙𝚎𝚛 𝚝𝚎𝚛𝚔𝚞𝚗𝚌𝚒!'); return; }
+  DB.users[i].active = !DB.users[i].active;
+  if (DB.users[i].active) DB.users[i].banned = false;
+  DB.save(); refreshAdmin(); showToast('𝚂𝚝𝚊𝚝𝚞𝚜 𝚍𝚒𝚞𝚋𝚊𝚑');
+};
+window.banUser = i => {
+  if (DB.users[i].role === 'developer') { showToast('𝙰𝚔𝚞𝚗 𝚍𝚎𝚟𝚎𝚕𝚘𝚙𝚎𝚛 𝚝𝚎𝚛𝚔𝚞𝚗𝚌𝚒!'); return; }
+  DB.users[i].banned = !DB.users[i].banned;
+  DB.users[i].active = !DB.users[i].banned;
+  DB.save(); refreshAdmin();
+  showToast(DB.users[i].banned ? '𝙰𝚔𝚞𝚗 𝙳𝙸𝙱𝙰𝙽𝙽𝙴𝙳!' : '𝙱𝙰𝙽 𝙳𝙸𝙱𝙴𝙱𝙰𝚂𝙺𝙰𝙽');
+};
+window.cycleUserRole = i => {
+  if (DB.users[i].role === 'developer') { showToast('𝚁𝚘𝚕𝚎 𝚍𝚎𝚟𝚎𝚕𝚘𝚙𝚎𝚛 𝚝𝚎𝚛𝚔𝚞𝚗𝚌𝚒!'); return; }
+  const order = ['free','shadow','predator','owner'];
+  const cur = DB.users[i].role;
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  DB.users[i].role = next;
+  DB.save(); refreshAdmin();
+  showToast('𝚁𝙾𝙻𝙴 𝙳𝙸𝚄𝙱𝙰𝙷 𝙺𝙴 ' + ROLE_LABELS[next]);
+};
+window.deleteUser = i => {
+  if (DB.users[i].role === 'developer') { showToast('𝙰𝚔𝚞𝚗 𝚍𝚎𝚟𝚎𝚕𝚘𝚙𝚎𝚛 𝚝𝚎𝚛𝚔𝚞𝚗𝚌𝚒!'); return; }
+  const uname = DB.users[i].username;
+  showConfirm('𝙷𝙰𝙿𝚄𝚂 𝚄𝚂𝙴𝚁', 'Hapus akun ' + uname + ' secara permanen?', '𝙷𝙰𝙿𝚄𝚂', true, () => {
+    DB.users.splice(i, 1); DB.save(); refreshAdmin(); showToast('𝚄𝚜𝚎𝚛 𝚍𝚒𝚑𝚊𝚙𝚞𝚜');
+  });
+};
+window.approveUpgrade = i => { const r = DB.upgrades[i]; const u = getUser(r.username); if(u) u.role = r.role; r.status='approved'; DB.save(); refreshAdmin(); showToast('𝙰𝙿𝙿𝚁𝙾𝚅𝙴𝙳'); };
+window.rejectUpgrade = i => { DB.upgrades[i].status='rejected'; DB.save(); refreshAdmin(); showToast('𝙳𝙸𝚃𝙾𝙻𝙰𝙺'); };
+
+function startOnlineStats(){ if(statInterval) clearInterval(statInterval); const a=document.getElementById('statOnline'),b=document.getElementById('statOffline'); setInterval(()=>{ a.textContent=Math.floor(Math.random()*18)+3; b.textContent=Math.floor(Math.random()*10)+1; }, 5000); }
+
+document.getElementById('roleTrigger').onclick = () => document.getElementById('roleSelect').classList.toggle('open');
+document.querySelectorAll('#roleMenu .cs-option').forEach(o=>{
+  o.onclick = () => { document.querySelectorAll('#roleMenu .cs-option').forEach(x=>x.classList.remove('selected')); o.classList.add('selected'); document.getElementById('roleTriggerText').textContent=o.textContent; document.getElementById('caRole').value=o.dataset.value; document.getElementById('roleSelect').classList.remove('open'); };
+});
+document.getElementById('btnCreateAccount').onclick = () => {
+  const u=document.getElementById('caUser').value.trim(), p=document.getElementById('caPass').value.trim(), w=document.getElementById('caWa').value.trim(), r=document.getElementById('caRole').value;
+  if(!u||!p||!w){ showToast('𝙸𝚜𝚒 𝚜𝚎𝚖𝚞𝚊'); return; }
+  if(getUser(u)){ showToast('𝚄𝚜𝚎𝚛𝚗𝚊𝚖𝚎 𝚊𝚍𝚊'); return; }
+  let num = w.replace(/\D/g,''); if(num.startsWith('0')) num=num.substring(1);
+  DB.users.push({ username:u, password:p, wa:num, role:r, active:true, banned:false }); DB.save();
+  document.getElementById('createSuccessDesc').textContent = `Akun ${u} (${ROLE_LABELS[r]}) berhasil dibuat.`;
+  document.getElementById('createModal').classList.add('show');
+  refreshAdmin();
+};
+document.getElementById('closeCreateModal').onclick = () => document.getElementById('createModal').classList.remove('show');
+
+document.getElementById('btnChangePass').onclick = () => {
+  const o=document.getElementById('oldPass').value, n=document.getElementById('newPass').value, m=document.getElementById('passMsg');
+  if(currentUser.password!==o){ m.textContent='𝙿𝚊𝚜𝚜𝚠𝚘𝚛𝚍 𝚕𝚊𝚖𝚊 𝚜𝚊𝚕𝚊𝚑'; return; }
+  if(n.length<4){ m.textContent='𝙼𝚒𝚗 𝟺 𝚔𝚊𝚛𝚊𝚔𝚝𝚎𝚛'; return; }
+  currentUser.password=n; DB.save(); m.style.color='#10b981'; m.textContent='𝙿𝚊𝚜𝚜𝚠𝚘𝚛𝚍 𝚍𝚒𝚞𝚋𝚊𝚑!'; showToast('𝙿𝚊𝚜𝚜𝚠𝚘𝚛𝚍 𝚍𝚒𝚞𝚋𝚊𝚑');
+};
+
+(function init(){
+  if(DB.session){
+    const u=getUser(DB.session);
+    if(u && (u.role==='developer' || (!u.banned && u.active))){ currentUser=u; enterApp(); }
+    else { DB.session=null; DB.save(); }
+  } else {
+    document.getElementById('fabComplaint').classList.add('hidden');
+  }
+})();
+</script>
+</body>
+</html>
